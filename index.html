@@ -3,9 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>HSK 1 Master - Học Từ Vựng & Học Câu</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>HSK 1 Master - Học Từ Vựng &amp; Học Câu</title>
     <!-- Google Fonts: Inter & Noto Sans SC -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,18 +12,6 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ["Inter", "sans-serif"],
-              chinese: ['"Noto Sans SC"', "sans-serif"],
-            },
-          },
-        },
-      };
-    </script>
   </head>
   <body
     class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-indigo-200 selection:text-indigo-900"
@@ -40,38 +26,41 @@
         class="max-w-5xl mx-auto px-4 py-2.5 sm:h-16 flex flex-wrap items-center justify-between gap-2.5"
       >
         <!-- Thương hiệu -->
-        <div
-          class="flex items-center gap-2.5 cursor-pointer"
-          onclick="switchSection('vocab')"
+        <button
+          type="button"
+          id="btn-brand-home"
+          class="flex items-center gap-2.5 text-left rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
         >
-          <div
+          <span
             class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 text-white flex items-center justify-center font-chinese font-bold text-xl shadow-md shadow-indigo-500/20 shrink-0"
+            aria-hidden="true"
           >
             汉
-          </div>
-          <div>
-            <h1
-              class="font-extrabold text-base sm:text-lg leading-tight text-slate-900"
+          </span>
+          <span>
+            <span
+              class="block font-extrabold text-base sm:text-lg leading-tight text-slate-900"
             >
               HSK 1 Master
-            </h1>
-            <p
+            </span>
+            <span
               id="header-subtitle"
-              class="text-[11px] text-slate-500 font-medium"
+              class="block text-[11px] text-slate-500 font-medium"
             >
-              8 Bài • 167 Từ vựng & 40 Mẫu câu
-            </p>
-          </div>
-        </div>
+              8 Bài • 167 Từ vựng &amp; 40 Mẫu câu
+            </span>
+          </span>
+        </button>
 
         <!-- Tab chuyển đổi 2 phân hệ chính -->
-        <div
+        <nav
+          aria-label="Phân hệ học tập"
           class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/80 order-3 sm:order-2 w-full sm:w-auto justify-center"
         >
           <button
             type="button"
             id="nav-tab-vocab"
-            onclick="switchSection('vocab')"
+            data-section="vocab"
             class="flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-indigo-700 shadow-sm flex items-center justify-center gap-1.5"
           >
             <span>Học Từ Vựng</span>
@@ -84,7 +73,7 @@
           <button
             type="button"
             id="nav-tab-sentence"
-            onclick="switchSection('sentence')"
+            data-section="sentence"
             class="flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5"
           >
             <span>Học Câu</span>
@@ -94,13 +83,13 @@
               >40</span
             >
           </button>
-        </div>
+        </nav>
 
         <!-- Nút Xem bảng từ / bảng câu bài này -->
         <div class="flex items-center gap-2 order-2 sm:order-3">
           <button
             type="button"
-            onclick="openReferenceDrawer()"
+            id="btn-open-drawer"
             class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 font-semibold text-xs sm:text-sm transition-colors"
           >
             <svg
@@ -109,6 +98,7 @@
               stroke="currentColor"
               stroke-width="2"
               viewBox="0 0 24 24"
+              aria-hidden="true"
             >
               <path
                 stroke-linecap="round"
@@ -125,6 +115,7 @@
     <!-- Toast thông báo -->
     <div
       id="toast-container"
+      aria-live="polite"
       class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"
     ></div>
 
@@ -137,6 +128,7 @@
           <div class="flex items-center gap-2">
             <span
               class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center"
+              aria-hidden="true"
             >
               <svg
                 class="w-3.5 h-3.5"
@@ -179,7 +171,7 @@
     <main
       class="flex-1 max-w-4xl w-full mx-auto px-4 py-5 sm:py-6 flex flex-col gap-5"
     >
-      <!-- THANH CÔNG CỤ CHẾ ĐỘ & TÙY CHỌN HIỂN THỊ (CHỈ CHỮ HÁN, PINYIN, TỪ LOẠI, ÂM THANH) -->
+      <!-- THANH CÔNG CỤ CHẾ ĐỘ & TÙY CHỌN HIỂN THỊ -->
       <div
         id="controls-toolbar"
         class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-slate-200/90 flex flex-col lg:flex-row lg:items-center justify-between gap-3"
@@ -191,24 +183,24 @@
         >
           <button
             type="button"
-            onclick="setVocabMode('zh-to-vi')"
             id="vmode-zh-to-vi"
+            data-vmode="zh-to-vi"
             class="vmode-tab flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-indigo-700 shadow-sm"
           >
             Hán tự ➔ Nghĩa
           </button>
           <button
             type="button"
-            onclick="setVocabMode('vi-to-zh')"
             id="vmode-vi-to-zh"
+            data-vmode="vi-to-zh"
             class="vmode-tab flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900"
           >
             Nghĩa ➔ Hán tự
           </button>
           <button
             type="button"
-            onclick="setVocabMode('listen-to-vi')"
             id="vmode-listen-to-vi"
+            data-vmode="listen-to-vi"
             class="vmode-tab flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1"
           >
             <svg
@@ -217,6 +209,7 @@
               stroke="currentColor"
               stroke-width="2"
               viewBox="0 0 24 24"
+              aria-hidden="true"
             >
               <path
                 stroke-linecap="round"
@@ -235,24 +228,24 @@
         >
           <button
             type="button"
-            onclick="setSentenceMode('word-order')"
             id="smode-word-order"
+            data-smode="word-order"
             class="smode-tab flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-indigo-700 shadow-sm"
           >
             Sắp xếp từ
           </button>
           <button
             type="button"
-            onclick="setSentenceMode('meaning-choice')"
             id="smode-meaning-choice"
+            data-smode="meaning-choice"
             class="smode-tab flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900"
           >
             Chọn nghĩa câu
           </button>
           <button
             type="button"
-            onclick="setSentenceMode('vi-to-zh')"
             id="smode-vi-to-zh"
+            data-smode="vi-to-zh"
             class="smode-tab flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900"
           >
             Dịch Việt ➔ Trung
@@ -261,7 +254,6 @@
 
         <!-- Tùy chọn hiển thị chung -->
         <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 px-0.5">
-          <!-- Nút Chỉ chữ Hán nổi bật -->
           <label
             id="label-hanzi-only"
             class="inline-flex items-center gap-2 cursor-pointer select-none px-2.5 py-1 rounded-xl border border-slate-200 bg-slate-50 hover:border-indigo-300 transition-all"
@@ -270,7 +262,6 @@
             <input
               type="checkbox"
               id="toggle-hanzi-only"
-              onchange="onHanziOnlyChange()"
               class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300"
             />
             <span class="text-xs sm:text-sm font-bold text-indigo-700"
@@ -286,7 +277,6 @@
               type="checkbox"
               id="toggle-pinyin"
               checked
-              onchange="onDisplayPrefChange()"
               class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300"
             />
             <span class="text-xs sm:text-sm font-semibold text-slate-700"
@@ -302,7 +292,6 @@
               type="checkbox"
               id="toggle-pos"
               checked
-              onchange="onDisplayPrefChange()"
               class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300"
             />
             <span class="text-xs sm:text-sm font-semibold text-slate-700"
@@ -318,7 +307,6 @@
               type="checkbox"
               id="toggle-audio"
               checked
-              onchange="onDisplayPrefChange()"
               class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300"
             />
             <span class="text-xs sm:text-sm font-semibold text-slate-700"
@@ -328,7 +316,7 @@
 
           <button
             type="button"
-            onclick="restartCurrentSession()"
+            id="btn-restart-session"
             class="ml-auto lg:ml-0 text-xs font-semibold text-slate-500 hover:text-indigo-600 flex items-center gap-1 transition-colors"
             title="Trộn lại thứ tự câu hỏi"
           >
@@ -338,6 +326,7 @@
               stroke="currentColor"
               stroke-width="2"
               viewBox="0 0 24 24"
+              aria-hidden="true"
             >
               <path
                 stroke-linecap="round"
@@ -351,8 +340,8 @@
       </div>
 
       <!-- ========================================================
-             PHÂN HỆ 1: LUYỆN TẬP TỪ VỰNG
-             ======================================================== -->
+           PHÂN HỆ 1: LUYỆN TẬP TỪ VỰNG
+           ======================================================== -->
       <div id="section-vocab-play" class="space-y-5">
         <!-- Thanh tiến độ -->
         <div
@@ -385,10 +374,12 @@
           </div>
           <div
             class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-700 font-bold text-sm shrink-0"
+            title="Chuỗi câu trả lời đúng liên tiếp"
           >
             <svg
               class="w-4 h-4 text-amber-500 fill-amber-500"
               viewBox="0 0 24 24"
+              aria-hidden="true"
             >
               <path
                 d="M12 2c.5 3.5 3.5 5.5 3.5 9.5 0 2.5-1.5 4.5-3.5 5.5-2-1-3.5-3-3.5-5.5 0-1.5.5-3 1.5-4.5C8.5 8 7 10.5 7 13.5 7 17.6 10.1 21 14 21c3.9 0 7-3.4 7-7.5 0-5.5-4.5-9-9-11.5z"
@@ -414,7 +405,7 @@
           <button
             type="button"
             id="vq-audio-btn"
-            onclick="playCurrentAudio()"
+            aria-label="Nghe phát âm từ vựng"
             class="mx-auto mb-4 w-14 h-14 rounded-2xl bg-indigo-50 hover:bg-indigo-100 active:scale-95 text-indigo-600 flex items-center justify-center transition-all shadow-sm border border-indigo-200/70"
             title="Nghe phát âm (Space)"
           >
@@ -424,6 +415,7 @@
               stroke="currentColor"
               stroke-width="2"
               viewBox="0 0 24 24"
+              aria-hidden="true"
             >
               <path
                 stroke-linecap="round"
@@ -478,7 +470,6 @@
           <button
             type="button"
             id="vq-next-btn"
-            onclick="nextVocabQuestion()"
             class="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-white shadow-sm flex items-center justify-center gap-2 transition-all shrink-0"
           >
             <span>Câu tiếp theo</span>
@@ -488,6 +479,7 @@
               stroke="currentColor"
               stroke-width="2.2"
               viewBox="0 0 24 24"
+              aria-hidden="true"
             >
               <path
                 stroke-linecap="round"
@@ -500,8 +492,8 @@
       </div>
 
       <!-- ========================================================
-             PHÂN HỆ 2: LUYỆN TẬP HỌC CÂU (WORD ORDER, TRẮC NGHIỆM, DỊCH)
-             ======================================================== -->
+           PHÂN HỆ 2: LUYỆN TẬP HỌC CÂU (WORD ORDER, TRẮC NGHIỆM, DỊCH)
+           ======================================================== -->
       <div id="section-sentence-play" class="hidden space-y-5">
         <!-- Thanh tiến độ học câu -->
         <div
@@ -534,10 +526,12 @@
           </div>
           <div
             class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-700 font-bold text-sm shrink-0"
+            title="Chuỗi câu trả lời đúng liên tiếp"
           >
             <svg
               class="w-4 h-4 text-amber-500 fill-amber-500"
               viewBox="0 0 24 24"
+              aria-hidden="true"
             >
               <path
                 d="M12 2c.5 3.5 3.5 5.5 3.5 9.5 0 2.5-1.5 4.5-3.5 5.5-2-1-3.5-3-3.5-5.5 0-1.5.5-3 1.5-4.5C8.5 8 7 10.5 7 13.5 7 17.6 10.1 21 14 21c3.9 0 7-3.4 7-7.5 0-5.5-4.5-9-9-11.5z"
@@ -558,11 +552,9 @@
             >
               Sắp xếp các thẻ từ sau thành câu tiếng Trung hoàn chỉnh
             </span>
-            <!-- Nút chuyển đổi ghép thẻ / gõ tay trong chế độ Dịch Việt -> Trung -->
             <button
               type="button"
               id="btn-toggle-typing"
-              onclick="toggleSentenceTypingInput()"
               class="hidden px-3 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold transition-colors"
             >
               Chuyển sang gõ tay chữ Hán
@@ -572,7 +564,7 @@
           <button
             type="button"
             id="sq-audio-btn"
-            onclick="playCurrentAudio()"
+            aria-label="Nghe phát âm cả câu"
             class="mx-auto mb-3 w-12 h-12 rounded-2xl bg-indigo-50 hover:bg-indigo-100 active:scale-95 text-indigo-600 flex items-center justify-center transition-all shadow-sm border border-indigo-200/70"
             title="Nghe phát âm cả câu (Space)"
           >
@@ -582,6 +574,7 @@
               stroke="currentColor"
               stroke-width="2"
               viewBox="0 0 24 24"
+              aria-hidden="true"
             >
               <path
                 stroke-linecap="round"
@@ -605,9 +598,8 @@
           </div>
         </div>
 
-        <!-- KHU VỰC A: GHÉP THẺ TỪ (CHO CHẾ ĐỘ SẮP XẾP TỪ & DỊCH VIỆT -> TRUNG) -->
+        <!-- KHU VỰC A: GHÉP THẺ TỪ -->
         <div id="sq-builder-area" class="space-y-4">
-          <!-- Khung chứa các thẻ từ đã chọn -->
           <div
             class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-dashed border-indigo-300/90 min-h-[88px] flex flex-wrap items-center justify-center gap-2.5 shadow-inner"
             id="sq-selected-slots"
@@ -618,20 +610,18 @@
             >
           </div>
 
-          <!-- Ngân hàng thẻ từ xáo trộn -->
           <div
             class="bg-slate-100/80 rounded-2xl p-4 sm:p-5 border border-slate-200 flex flex-wrap items-center justify-center gap-2.5 min-h-[88px]"
             id="sq-word-bank"
           ></div>
 
-          <!-- Nút hành động: Xóa hết / Kiểm tra -->
           <div
             id="sq-builder-actions"
             class="flex items-center justify-between gap-3"
           >
             <button
               type="button"
-              onclick="clearSelectedSentenceTokens()"
+              id="btn-clear-tokens"
               class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 font-semibold text-xs sm:text-sm transition-colors"
             >
               ↺ Xóa làm lại (Backspace)
@@ -639,7 +629,6 @@
             <button
               type="button"
               id="btn-check-sentence"
-              onclick="checkBuiltSentence()"
               class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-600/20 transition-all"
             >
               Kiểm tra đáp án
@@ -647,12 +636,14 @@
           </div>
         </div>
 
-        <!-- KHU VỰC B: GÕ TAY CHỮ HÁN (TÙY CHỌN TRONG DỊCH VIỆT -> TRUNG) -->
+        <!-- KHU VỰC B: GÕ TAY CHỮ HÁN -->
         <div
           id="sq-typing-area"
           class="hidden space-y-3 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"
         >
-          <label class="block text-xs font-bold text-slate-500 uppercase"
+          <label
+            for="sq-typing-input"
+            class="block text-xs font-bold text-slate-500 uppercase"
             >Nhập câu tiếng Trung tương ứng:</label
           >
           <input
@@ -664,7 +655,7 @@
           <div class="flex justify-end">
             <button
               type="button"
-              onclick="checkTypedSentence()"
+              id="btn-check-typed"
               class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-600/20"
             >
               Kiểm tra câu gõ
@@ -696,7 +687,6 @@
           <button
             type="button"
             id="sq-next-btn"
-            onclick="nextSentenceQuestion()"
             class="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-white shadow-sm flex items-center justify-center gap-2 transition-all shrink-0"
           >
             <span>Câu tiếp theo</span>
@@ -706,6 +696,7 @@
               stroke="currentColor"
               stroke-width="2.2"
               viewBox="0 0 24 24"
+              aria-hidden="true"
             >
               <path
                 stroke-linecap="round"
@@ -718,8 +709,48 @@
       </div>
 
       <!-- ========================================================
-             MÀN HÌNH TỔNG KẾT & ÔN LẠI CÂU SAI (DÙNG CHUNG)
-             ======================================================== -->
+           TRẠNG THÁI TRỐNG KHI BÀI CHƯA ĐỦ DỮ LIỆU
+           ======================================================== -->
+      <div
+        id="section-empty"
+        class="hidden bg-white rounded-3xl shadow-sm border border-slate-200/90 p-8 sm:p-10 text-center"
+      >
+        <div
+          class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-4"
+          aria-hidden="true"
+        >
+          <svg
+            class="w-7 h-7"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z"
+            />
+          </svg>
+        </div>
+        <h2 id="empty-title" class="text-xl font-extrabold text-slate-900 mb-2">
+          Bài học chưa đủ nội dung
+        </h2>
+        <p id="empty-desc" class="text-sm text-slate-500 max-w-md mx-auto mb-6">
+          Cần ít nhất 2 mục để bắt đầu luyện tập.
+        </p>
+        <button
+          type="button"
+          id="btn-empty-manage"
+          class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-600/20 transition-all"
+        >
+          + Thêm nội dung cho bài này
+        </button>
+      </div>
+
+      <!-- ========================================================
+           MÀN HÌNH TỔNG KẾT & ÔN LẠI CÂU SAI (DÙNG CHUNG)
+           ======================================================== -->
       <div
         id="section-summary"
         class="hidden bg-white rounded-3xl shadow-sm border border-slate-200/90 p-6 sm:p-8"
@@ -727,6 +758,7 @@
         <div class="text-center max-w-md mx-auto mb-7">
           <div
             class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4"
+            aria-hidden="true"
           >
             <svg
               class="w-8 h-8"
@@ -806,14 +838,13 @@
           <button
             type="button"
             id="btn-retry-wrong"
-            onclick="retryWrongItemsOnly()"
             class="hidden flex-1 py-3.5 px-5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 transition-all"
           >
             <span>Ôn lại các câu sai</span>
           </button>
           <button
             type="button"
-            onclick="restartCurrentSession()"
+            id="btn-restart-from-summary"
             class="flex-1 py-3.5 px-5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-lg shadow-indigo-600/20 flex items-center justify-center gap-2 transition-all"
           >
             <span>Luyện lại bài này</span>
@@ -843,17 +874,29 @@
           class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-600 font-mono"
           >Backspace</kbd
         >
-        lùi thẻ từ
+        lùi thẻ từ •
+        <kbd
+          class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-600 font-mono"
+          >Esc</kbd
+        >
+        đóng bảng
       </div>
     </main>
 
     <!-- ========================================================
          DRAWER XEM BẢNG TỪ VỰNG / BẢNG CÂU CỦA BÀI ĐANG CHỌN
          ======================================================== -->
-    <div id="drawer-reference" class="fixed inset-0 z-40 hidden">
+    <div
+      id="drawer-reference"
+      class="fixed inset-0 z-40 hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-title"
+      aria-hidden="true"
+    >
       <div
+        id="drawer-backdrop"
         class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm"
-        onclick="closeReferenceDrawer()"
       ></div>
       <div
         class="fixed inset-y-0 right-0 z-10 w-full max-w-lg bg-white shadow-2xl border-l border-slate-200 flex flex-col"
@@ -874,7 +917,8 @@
           </div>
           <button
             type="button"
-            onclick="closeReferenceDrawer()"
+            id="btn-close-drawer"
+            aria-label="Đóng bảng tham khảo"
             class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/70"
           >
             <svg
@@ -883,6 +927,7 @@
               stroke="currentColor"
               stroke-width="2"
               viewBox="0 0 24 24"
+              aria-hidden="true"
             >
               <path
                 stroke-linecap="round"
@@ -897,7 +942,7 @@
           <input
             type="text"
             id="drawer-search"
-            oninput="filterReferenceDrawer()"
+            aria-label="Tìm kiếm Hán tự, Pinyin hoặc nghĩa"
             placeholder="Tìm kiếm Hán tự, Pinyin hoặc nghĩa..."
             class="w-full px-4 py-2 rounded-xl bg-slate-100 border border-transparent focus:bg-white focus:border-indigo-400 outline-none text-sm"
           />
@@ -913,17 +958,14 @@
         >
           <button
             type="button"
-            onclick="
-              closeReferenceDrawer();
-              openManageModal(false);
-            "
+            id="btn-drawer-edit"
             class="text-xs font-bold text-indigo-600 hover:text-indigo-700"
           >
             + Chỉnh sửa / Thêm nội dung bài này
           </button>
           <button
             type="button"
-            onclick="closeReferenceDrawer()"
+            id="btn-drawer-done"
             class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs sm:text-sm"
           >
             Đóng
@@ -935,16 +977,23 @@
     <!-- ========================================================
          MODAL QUẢN LÝ & THÊM BÀI MỚI / THÊM CÂU MỚI
          ======================================================== -->
-    <div id="modal-manage" class="fixed inset-0 z-50 hidden">
+    <div
+      id="modal-manage"
+      class="fixed inset-0 z-50 hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-manage-heading"
+      aria-hidden="true"
+    >
       <div
+        id="modal-manage-backdrop"
         class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm"
-        onclick="closeManageModal()"
       ></div>
       <div
-        class="fixed inset-0 z-10 overflow-y-auto p-4 flex items-center justify-center"
+        class="fixed inset-0 z-10 overflow-y-auto p-4 flex items-center justify-center pointer-events-none"
       >
         <div
-          class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden flex flex-col max-h-[92vh]"
+          class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden flex flex-col max-h-[92vh] pointer-events-auto"
         >
           <div
             class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50"
@@ -954,7 +1003,7 @@
                 id="modal-manage-heading"
                 class="font-bold text-lg text-slate-900"
               >
-                Quản lý Bài học & Thêm bài mới
+                Quản lý Bài học &amp; Thêm bài mới
               </h3>
               <p id="modal-manage-sub" class="text-xs text-slate-500">
                 Thêm bài mới hoặc chỉnh sửa danh sách từ vựng / mẫu câu
@@ -962,7 +1011,8 @@
             </div>
             <button
               type="button"
-              onclick="closeManageModal()"
+              id="btn-close-manage"
+              aria-label="Đóng cửa sổ quản lý"
               class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/70"
             >
               <svg
@@ -971,6 +1021,7 @@
                 stroke="currentColor"
                 stroke-width="2"
                 viewBox="0 0 24 24"
+                aria-hidden="true"
               >
                 <path
                   stroke-linecap="round"
@@ -986,26 +1037,27 @@
               class="flex flex-col sm:flex-row gap-2.5 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80"
             >
               <div class="flex-1">
-                <label class="block text-xs font-semibold text-slate-500 mb-1"
+                <label
+                  for="manage-select-lesson"
+                  class="block text-xs font-semibold text-slate-500 mb-1"
                   >Chọn bài:</label
                 >
                 <select
                   id="manage-select-lesson"
-                  onchange="onManageSelectChange()"
                   class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 outline-none focus:border-indigo-500"
                 ></select>
               </div>
               <div class="flex gap-2 sm:self-end">
                 <button
                   type="button"
-                  onclick="prepareNewLessonInModal()"
+                  id="btn-new-lesson"
                   class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm"
                 >
                   <span>+ Tạo bài mới</span>
                 </button>
                 <button
                   type="button"
-                  onclick="deleteLessonInModal()"
+                  id="btn-delete-lesson"
                   class="px-3 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-slate-300 font-semibold text-xs"
                 >
                   Xóa bài
@@ -1014,7 +1066,9 @@
             </div>
 
             <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1"
+              <label
+                for="manage-input-title"
+                class="block text-sm font-semibold text-slate-700 mb-1"
                 >Tên bài học:</label
               >
               <input
@@ -1033,6 +1087,7 @@
             <div>
               <div class="flex justify-between items-center mb-1">
                 <label
+                  for="manage-textarea"
                   id="manage-textarea-label"
                   class="text-sm font-semibold text-slate-700"
                   >Danh sách dữ liệu:</label
@@ -1046,33 +1101,54 @@
               <textarea
                 id="manage-textarea"
                 rows="8"
-                oninput="updateManageValidCount()"
                 class="w-full p-3.5 rounded-2xl border border-slate-300 focus:border-indigo-500 outline-none font-mono text-xs sm:text-sm leading-relaxed bg-slate-50/50"
               ></textarea>
             </div>
           </div>
 
           <div
-            class="px-6 py-4 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2"
+            class="px-6 py-4 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3"
           >
-            <button
-              type="button"
-              onclick="resetAllDefaultData()"
-              class="text-xs font-semibold text-slate-500 hover:text-rose-600 transition-colors"
-            >
-              ↺ Khôi phục dữ liệu gốc (167 từ & 40 câu)
-            </button>
+            <div class="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                id="btn-reset-default"
+                class="text-xs font-semibold text-slate-500 hover:text-rose-600 transition-colors"
+              >
+                ↺ Khôi phục dữ liệu gốc
+              </button>
+              <button
+                type="button"
+                id="btn-export-json"
+                class="text-xs font-semibold text-indigo-600 hover:text-indigo-700 transition-colors"
+              >
+                ↓ Xuất JSON
+              </button>
+              <button
+                type="button"
+                id="btn-import-json"
+                class="text-xs font-semibold text-indigo-600 hover:text-indigo-700 transition-colors"
+              >
+                ↑ Nhập JSON
+              </button>
+              <input
+                type="file"
+                id="manage-import-file"
+                accept=".json,application/json"
+                class="hidden"
+              />
+            </div>
             <div class="flex gap-2.5 ml-auto">
               <button
                 type="button"
-                onclick="closeManageModal()"
+                id="btn-cancel-manage"
                 class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm"
               >
                 Hủy
               </button>
               <button
                 type="button"
-                onclick="saveManageData()"
+                id="btn-save-manage"
                 class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-600/20"
               >
                 Lưu thay đổi
@@ -1084,9 +1160,54 @@
     </div>
 
     <!-- ========================================================
-         JAVASCRIPT LOGIC HOÀN CHỈNH (167 TỪ + 40 MẪU CÂU)
+         MODAL XÁC NHẬN HÀNH ĐỘNG NGUY HIỂM
          ======================================================== -->
-        <!-- JavaScript: dữ liệu ứng dụng -->
+    <div
+      id="modal-confirm"
+      class="fixed inset-0 z-[60] hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-confirm-title"
+      aria-hidden="true"
+    >
+      <div
+        id="modal-confirm-backdrop"
+        class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm"
+      ></div>
+      <div
+        class="fixed inset-0 z-10 p-4 flex items-center justify-center pointer-events-none"
+      >
+        <div
+          class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-sm p-5 pointer-events-auto"
+        >
+          <h4
+            id="modal-confirm-title"
+            class="font-bold text-base text-slate-900 mb-1.5"
+          >
+            Xác nhận
+          </h4>
+          <p id="modal-confirm-desc" class="text-sm text-slate-600 mb-5"></p>
+          <div class="flex justify-end gap-2.5">
+            <button
+              type="button"
+              id="btn-confirm-cancel"
+              class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm"
+            >
+              Hủy
+            </button>
+            <button
+              type="button"
+              id="btn-confirm-ok"
+              class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm"
+            >
+              Xác nhận
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JavaScript: dữ liệu & logic ứng dụng -->
     <script src="data.js"></script>
     <script src="app.js"></script>
   </body>

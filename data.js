@@ -1270,6 +1270,3 @@ const DEFAULT_CURRICULUM = [
     ],
   },
 ];
-
-// ==========================================
-// QUẢN LÝ LOCALSTORAGE AN TOÀN (CHỐNG LỖI SANDBOX)
