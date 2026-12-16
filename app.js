@@ -1983,9 +1983,18 @@
   }
 
   function resetAllDefaultData() {
+    const defaultLessons = DEFAULT_CURRICULUM.length;
+    const defaultWords = DEFAULT_CURRICULUM.reduce(
+      (sum, l) => sum + l.words.length,
+      0,
+    );
+    const defaultSentences = DEFAULT_CURRICULUM.reduce(
+      (sum, l) => sum + l.sentences.length,
+      0,
+    );
     openConfirmModal(
       "Khôi phục dữ liệu gốc?",
-      "Mọi bài học tự thêm và chỉnh sửa cá nhân sẽ bị thay thế bằng bộ dữ liệu HSK 1 mặc định (8 bài, 167 từ & 40 câu).",
+      `Mọi bài học tự thêm và chỉnh sửa cá nhân sẽ bị thay thế bằng bộ dữ liệu HSK 1 mặc định (${defaultLessons} bài, ${defaultWords} từ & ${defaultSentences} câu).`,
       () => {
         safeRemoveStorage(STORAGE_KEY);
         currentLessonId = "lesson_1";
@@ -1996,7 +2005,7 @@
         loadLessonIntoManageModal(curriculum[0].id);
         restartCurrentSession();
         showToast(
-          "Đã khôi phục toàn bộ dữ liệu gốc (167 từ & 40 câu).",
+          `Đã khôi phục toàn bộ dữ liệu gốc (${defaultWords} từ & ${defaultSentences} câu).`,
           "info",
         );
       },
